@@ -3,7 +3,7 @@
 bl_info = {
     "name": "izom PropUI Free",
     "author": "bigizom",
-    "version": (1, 1, 6),
+    "version": (1, 2, 0),
     "blender": (5, 0, 0),
     "description": (
         "Free UI-generation tool for creating Blender custom-property "

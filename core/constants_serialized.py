@@ -12,6 +12,9 @@ IZOM_PROPUI_FREE_TEXT_STYLE_DEFAULTS = {
 IZOM_PROPUI_FREE_TEXT_STYLE_FIELDS = tuple(IZOM_PROPUI_FREE_TEXT_STYLE_DEFAULTS)
 
 IZOM_PROPUI_FREE_ENTRY_SERIALIZED_FIELDS = (
+    'text_format',
+    'text_max_lines',
+    'wrap_label',
     'uid',
     'parent_uid',
     'prop_id',

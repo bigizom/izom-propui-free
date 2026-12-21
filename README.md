@@ -2,13 +2,13 @@
 
 Build native Blender control panels without writing their layout by hand. Add controls, arrange them into rows and generate a panel in the 3D Viewport sidebar.
 
-**Version 1.1.6 · Blender 5.0 or newer · GPL-3.0-or-later**
+**Version 1.2.0 · Blender 5.0 or newer · GPL-3.0-or-later**
 
 [**Download Free**](https://github.com/bigizom/izom-propui-free/releases/latest) · [PropUI website](https://propui.bigizom.com/)
 
 ## Make your first panel
 
-1. Download **izom_propui_free-1.1.6.zip** from Releases. Use this installation ZIP rather than GitHub's source-code archive.
+1. Download **izom_propui_free-1.2.0.zip** from Releases. Use this installation ZIP rather than GitHub's source-code archive.
 2. Install the ZIP through Blender's extension/add-on installer and enable **izom PropUI Free**.
 3. Open the 3D Viewport sidebar with **N**, then choose **PropUI Free**.
 4. Choose an existing Object under **Property Storage**.
@@ -27,6 +27,8 @@ The controls use Blender's normal custom properties and UI widgets. Use native a
 | Boolean | True/false checkboxes, with optional labels for each state. |
 | Array | Float, integer or Boolean components, including supported native color/vector widgets. |
 | Text | Headings, labels, dividers and spacers, with alignment, alert styling and optional icons. |
+
+On Blender 5.3 and newer, choose **Wrapped** under **Format** to fit an instruction to the panel width. **Max Lines** limits its height. Leave it at zero to show every line. For a control with **Label Above**, turn on **Wrap Label** to keep a long name readable. Earlier Blender versions display ordinary labels.
 
 All property controls in a Free setup use one storage Object. Each has a **Property ID**, which identifies its custom property on that Object. Use different IDs for controls that need separate values. A Text entry creates no custom property.
 

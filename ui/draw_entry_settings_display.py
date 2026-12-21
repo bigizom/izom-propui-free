@@ -37,6 +37,10 @@ def draw_izom_propui_free_entry_display_section(
             entry_uid=entry_uid,
             show_text_field=False,
         )
+        if entry.text_role == 'TEXT':
+            column.prop(entry, "text_format")
+            if entry.text_format == 'WRAPPED':
+                column.prop(entry, "text_max_lines")
     else:
         alert_row = column.row(align=True)
         alert_row.alert = bool(getattr(entry, 'alert_style', False))
@@ -93,6 +97,10 @@ def draw_izom_propui_free_entry_display_section(
             multi_component_label_above = (
                 multi_component_layout in IZOM_PROPUI_FREE_STANDALONE_MULTI_COMPONENT_LABEL_ABOVE_LAYOUT_IDS
             )
+        if scalar_label_above or multi_component_label_above:
+            column.prop(entry, "wrap_label")
+            if entry.wrap_label:
+                column.prop(entry, "text_max_lines")
 
 
 from ..core.exports import izom_propui_free_public_names  # noqa: E402,F401

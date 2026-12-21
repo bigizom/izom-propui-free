@@ -185,7 +185,7 @@ class _IzomPropUICodegenEntryCellMixin:
             return True
         self._append_entry_cell_container_lines(lines, ctx, ctx.control_layout_var, 'column')
         lines.append(f"{ctx.inner_indent}if {ctx.label_expr}:")
-        lines.append(f"{ctx.inner_indent}    {ctx.cell_var}.label(text={ctx.label_expr})")
+        self._append_wrapped_label_lines(lines, ctx.cell_var, ctx.label_expr, ctx.entry, base_indent=ctx.inner_indent + '    ')
         self._append_entry_cell_label_above_value_lines(lines, ctx)
         return True
 
@@ -310,7 +310,7 @@ class _IzomPropUICodegenEntryCellMixin:
         label_row_var = f"izom_propui_free_main_split_label_{ctx.index}"
         value_row_var = f"izom_propui_free_main_split_value_{ctx.index}"
         value_layout_var = f"izom_propui_free_main_split_value_col_{ctx.index}" if stacked else value_row_var
-        lines.append(f"{ctx.inner_indent}{split_var} = {ctx.cell_var}.split(factor=0.4, align=True)")
+        lines.append(f"{ctx.inner_indent}{split_var} = {ctx.cell_var}.split(factor=getattr({ctx.cell_var}, 'property_split_factor', 0.4), align=True)")
         lines.append(f"{ctx.inner_indent}{label_row_var} = {split_var}.row()")
         lines.append(f"{ctx.inner_indent}{label_row_var}.alignment = 'RIGHT'")
         lines.append(f"{ctx.inner_indent}if {ctx.label_expr}:")

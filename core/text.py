@@ -55,8 +55,8 @@ def _izom_propui_free_limit_text_chars(text, limit, *, single_line=False):
     return cleaned[:int(limit)]
 
 
-def _izom_propui_free_limit_label_input_text(text):
-    return _izom_propui_free_limit_text_chars(text, IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT, single_line=True)
+def _izom_propui_free_limit_label_input_text(text, *, multiline=False):
+    return _izom_propui_free_limit_text_chars(text, IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT, single_line=not multiline)
 
 
 def _izom_propui_free_limit_tooltip_input_text(text):
@@ -105,7 +105,9 @@ def izom_propui_free_display_icon_pair(before_value='NONE', after_value='NONE'):
 
 
 def izom_propui_free_text_block_state(item):
-    text = _izom_propui_free_normalize_display_text(_izom_propui_free_text_value(item, 'label', ''), single_line=True).strip()
+    formatted = (_izom_propui_free_text_value(item, 'prop_type') == 'TEXT'
+                 and _izom_propui_free_text_value(item, 'text_format', 'PLAIN') != 'PLAIN')
+    text = _izom_propui_free_normalize_display_text(_izom_propui_free_text_value(item, 'label', ''), single_line=not formatted).strip()
     icon_before, icon_after = izom_propui_free_display_icon_pair(
         _izom_propui_free_text_value(item, 'text_icon', 'NONE'),
         _izom_propui_free_text_value(item, 'text_icon_after', 'NONE'),

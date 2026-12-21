@@ -215,6 +215,44 @@ class _IzomPropUICodegenRuleTextMixin:
             if icon_after_expr != 'NONE' and static_icon_detach_allowed and not bool(icon_after_hug_expr):
                 lines.append(f"{base_indent}{label_row_var}.label(text='', icon={icon_after_expr!r})")
 
+    def _append_wrapped_label_lines(self, lines, layout_var, text_expr, entry, *, base_indent=''):
+        if entry.get('wrap_label') and self._entry_uses_label_above(entry):
+            limit = int(entry.get('text_max_lines', 0))
+            lines.append(f"{base_indent}if callable(getattr({layout_var}, 'label_multiline', None)):")
+            lines.append(f"{base_indent}    {layout_var}.label_multiline(text={text_expr}, max_lines={limit})")
+            lines.append(f"{base_indent}else:")
+            base_indent += '    '
+        lines.append(f"{base_indent}{layout_var}.label(text={text_expr})")
+
+    def _append_formatted_text_lines(self, lines, layout_var, entry, text_expr, alignment_expr,
+                                     before_expr, after_expr, *, base_indent):
+        """Emit the native branch only for opted-in labels. Return the fallback indentation."""
+        if entry.get('prop_type') == 'TEXT':
+            mode = entry.get('text_format', 'PLAIN')
+        else:
+            mode = 'WRAPPED' if entry.get('wrap_label') else 'PLAIN'
+        if mode == 'WRAPPED':
+            method = 'label_multiline'
+        else:
+            return base_indent
+        lines.append(f"{base_indent}if callable(getattr({layout_var}, {method!r}, None)) and {text_expr}:")
+        indent = base_indent + '    '
+        target = layout_var
+        if after_expr != "'NONE'":
+            row = f"{layout_var}_formatted_row"
+            lines.append(f"{indent}{row} = {layout_var}.row(align=True)")
+            target = f"{row}.column(align=True)"
+        options = ''
+        if mode == 'WRAPPED':
+            limit = int(entry.get('text_max_lines', 0))
+            options = f", alignment={alignment_expr}, icon={before_expr}, max_lines={limit}"
+        lines.append(f"{indent}{target}.{method}(text={text_expr}{options})")
+        if after_expr != "'NONE'":
+            lines.append(f"{indent}if {after_expr} != 'NONE':")
+            lines.append(f"{indent}    {row}.label(text='', icon={after_expr})")
+        lines.append(f"{base_indent}else:")
+        return indent
+
     def _append_static_text_block_render_lines(self, lines, layout_var, token, item, *, text_expr=None, base_indent=''):
         state = izom_propui_free_text_block_state(item)
         has_text_expr = bool(str(text_expr or '').strip())
@@ -226,7 +264,7 @@ class _IzomPropUICodegenRuleTextMixin:
         icon_before_hug_text = bool(state.get('text_icon_hug_text', True))
         icon_after = str(state.get('text_icon_after', 'NONE') or 'NONE').strip().upper() or 'NONE'
         icon_after_hug_text = bool(state.get('text_icon_after_hug_text', True))
-        display_text = self._display_text_literal(state.get('display_text', ''))
+        display_text = repr(state.get('display_text', ''))
         rendered_text_expr = str(text_expr or '').strip() or display_text
         text_alert = bool(state.get('text_alert', False))
         literal_text_expr = None
@@ -262,8 +300,12 @@ class _IzomPropUICodegenRuleTextMixin:
         if has_dynamic_text or has_literal_text or str(state.get('display_text', '') or '').strip() or icon_before != 'NONE' or icon_after != 'NONE':
             label_row_var = f"{block_var}_label"
             label_cluster_var = f"{label_row_var}_cluster"
-            lines.append(f"{base_indent}{label_row_var} = {block_var}.row(align=True)")
             alignment = str(state.get('text_alignment', 'LEFT') or 'LEFT').strip().upper() or 'LEFT'
+            base_indent = self._append_formatted_text_lines(
+                lines, block_var, item, rendered_text_expr, repr(alignment), repr(icon_before), repr(icon_after),
+                base_indent=base_indent,
+            )
+            lines.append(f"{base_indent}{label_row_var} = {block_var}.row(align=True)")
             text_lines = []
             if literal_text_expr is not None:
                 if has_literal_text:

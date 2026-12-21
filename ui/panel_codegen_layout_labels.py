@@ -41,11 +41,11 @@ class _IzomPropUICodegenLayoutLabelsMixin:
                 base_indent=inner_indent,
             )
             lines.append(f"{inner_indent}if {label_var}:")
-            lines.append(f"{inner_indent}    {label_cell_var}.label(text={label_var})")
+            self._append_wrapped_label_lines(lines, label_cell_var, label_var, entry, base_indent=inner_indent + '    ')
         else:
             label_text = izom_propui_free_shorten_ui_text((entry.get('label') or '').strip(), limit=None)
             if label_text:
-                lines.append(f"{inner_indent}{label_cell_var}.label(text={label_text!r})")
+                self._append_wrapped_label_lines(lines, label_cell_var, repr(label_text), entry, base_indent=inner_indent)
 
 
     def _append_single_label_above_group_lines(self, lines, entry, index, row_var, bone_var, layout_var, *, base_indent='', row_insets=None, source_value_vars=None):

@@ -193,7 +193,7 @@ def _izom_propui_free_draw_entry_basics_section(ctx):
 def _izom_propui_free_draw_entry_parent_control(ctx, basics):
     parent_name = _izom_propui_free_entry_label(ctx.parent) if ctx.parent else 'None'
     row = basics.row(align=True)
-    split = row.split(factor=0.4, align=True)
+    split = row.split(factor=getattr(row, 'property_split_factor', 0.4), align=True)
     label_col = split.row(align=True)
     label_col.alignment = 'RIGHT'
     label_col.label(text="Parent")
@@ -205,7 +205,11 @@ def _izom_propui_free_draw_entry_parent_control(ctx, basics):
 
 def _izom_propui_free_draw_text_entry_basics(ctx, basics):
     if ctx.text_role == 'TEXT':
-        basics.prop(ctx.entry, "label", text="Text")
+        formatted = getattr(ctx.entry, 'text_format', 'PLAIN') != 'PLAIN'
+        if formatted and callable(getattr(basics, 'textbox', None)):
+            basics.textbox(ctx.entry, "label", initial_visible_lines=3)
+        else:
+            basics.prop(ctx.entry, "label", text="Text")
         _izom_propui_free_draw_limit_notice_for_prop(basics, ctx.entry, "label", IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT)
 
 

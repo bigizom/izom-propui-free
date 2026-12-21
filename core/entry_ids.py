@@ -27,7 +27,9 @@ def _izom_propui_free_limit_entry_snapshot_strings(entry):
 
     if isinstance(entry, dict):
         entry['prop_id'] = _izom_propui_free_limit_prop_id_input_text(entry.get('prop_id', ''))
-        entry['label'] = _izom_propui_free_limit_label_input_text(entry.get('label', ''))
+        entry['label'] = _izom_propui_free_limit_label_input_text(
+            entry.get('label', ''), multiline=entry.get('prop_type') == 'TEXT' and entry.get('text_format', 'PLAIN') != 'PLAIN',
+        )
         entry['editor_label'] = _izom_propui_free_limit_label_input_text(entry.get('editor_label', ''))
         entry['description'] = _izom_propui_free_limit_tooltip_input_text(entry.get('description', ''))
         for attr_name in (
@@ -56,7 +58,9 @@ def _izom_propui_free_limit_entry_snapshot_strings(entry):
         'bool_label_false',
     ):
         try:
-            setattr(entry, attr_name, _izom_propui_free_limit_label_input_text(getattr(entry, attr_name, '')))
+            multiline = (attr_name == 'label' and getattr(entry, 'prop_type', '') == 'TEXT'
+                         and getattr(entry, 'text_format', 'PLAIN') != 'PLAIN')
+            setattr(entry, attr_name, _izom_propui_free_limit_label_input_text(getattr(entry, attr_name, ''), multiline=multiline))
         except _IZOM_PROPUI_FREE_ENTRY_ID_ACCESS_ERRORS as exc:
             izom_propui_free_log_recovered(
                 category='Core',
@@ -96,7 +100,10 @@ def _izom_propui_free_string_limit_updated(field_name, limit_func):
             )
             return
 
-        limited = limit_func(current)
+        if field_name == 'label' and getattr(entry, 'text_format', 'PLAIN') != 'PLAIN':
+            limited = _izom_propui_free_limit_label_input_text(current, multiline=True)
+        else:
+            limited = limit_func(current)
         if current == limited:
             return
 

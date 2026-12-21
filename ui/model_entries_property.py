@@ -143,6 +143,15 @@ class IZOM_PROPUI_FREE_PropertyEntry(PropertyGroup):
         default='FLOAT',
         update=_izom_propui_free_prop_type_updated,
     )
+    text_format: EnumProperty(
+        name="Format", description="Presentation of the generated text on Blender 5.3 and newer",
+        items=[
+            ('PLAIN', 'Plain', 'Single line of text'),
+            ('WRAPPED', 'Wrapped', 'Wrap text to the available width'),
+        ], default='PLAIN', update=_izom_propui_free_entry_runtime_display_updated,
+    )
+    text_max_lines: IntProperty(name="Max Lines", description="Limit wrapped text to this many lines, or use zero for all lines", min=0, max=255, soft_max=12, default=0, update=_izom_propui_free_entry_runtime_display_updated)
+    wrap_label: BoolProperty(name="Wrap Label", description="Wrap the label above this control to the available width on Blender 5.3 and newer", default=False, update=_izom_propui_free_entry_runtime_display_updated)
     text_alignment: EnumProperty(name="Alignment", description="How this text block is aligned in the generated UI", items=IZOM_PROPUI_FREE_TEXT_ALIGNMENT_ITEMS, default='LEFT', update=_izom_propui_free_entry_runtime_display_updated)
     text_role: EnumProperty(name="Role", description="Choose whether this text entry draws text, a divider, or generated-row space", items=IZOM_PROPUI_FREE_TEXT_ROLE_ITEMS, default='TEXT', update=_izom_propui_free_entry_runtime_display_updated)
     text_alert: BoolProperty(name="Alert Style", description="Draw this text block with Blender's alert styling", default=False, update=_izom_propui_free_entry_runtime_display_updated)

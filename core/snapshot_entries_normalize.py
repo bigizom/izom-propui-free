@@ -46,6 +46,9 @@ def _izom_propui_free_normalize_entry_snapshot(index, snap, state):
     snap['use_soft_limits'] = bool(snap.get('use_soft_limits', False))
     _izom_propui_free_disable_slider_for_soft_limits(snap)
     snap['alert_style'] = bool(snap.get('alert_style', False))
+    snap['text_format'] = 'WRAPPED' if str(snap.get('text_format')).upper() == 'WRAPPED' else 'PLAIN'
+    snap['text_max_lines'] = max(0, min(255, _izom_propui_free_coerce_int(snap.get('text_max_lines'), 0)))
+    snap['wrap_label'] = bool(snap.get('wrap_label', False))
     snap['text_alignment'] = izom_propui_free_display_alignment(snap['text_alignment'])
     snap['text_role'] = izom_propui_free_text_role(snap.get('text_role', 'TEXT'))
     snap['text_alert'] = bool(snap['text_alert'])
