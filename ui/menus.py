@@ -74,7 +74,7 @@ class IZOM_PROPUI_FREE_MT_layout_tools(Menu):
 
     def draw(self, context):
         layout = self.layout
-        layout.operator("wm.izom_propui_free_import_layout_entries", text="Import", icon='IMPORT')
+        layout.operator("wm.izom_propui_free_import_layout_entries", text="Append from Entry List", icon='IMPORT')
         params = izom_propui_free_context_params(context)
         if params is not None:
             layout.prop(params, "izom_propui_free_gl_safe_import", text="Safe Import")
@@ -116,7 +116,7 @@ class IZOM_PROPUI_FREE_MT_layout_import(Menu):
 
     def draw(self, _context):
         layout = self.layout
-        layout.operator("wm.izom_propui_free_import_layout_entries", text="Import", icon='IMPORT')
+        layout.operator("wm.izom_propui_free_import_layout_entries", text="Append from Entry List", icon='IMPORT')
 
 
 class IZOM_PROPUI_FREE_MT_layout_column(Menu):

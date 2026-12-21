@@ -47,6 +47,7 @@ from .generated_source_prepare import (
     _izom_propui_free_prepare_generated_entries,
 )
 from .operators_sync_common import (
+    _izom_propui_free_storage_replacement_summary,
     _IZOM_PROPUI_FREE_NATIVE_CONFLICT_ACTION_ITEMS,
     _izom_propui_free_native_conflict_summary,
     _izom_propui_free_native_conflicts_by_owner_path,
@@ -124,6 +125,7 @@ class IZOM_PROPUI_FREE_OT_generate_ui(Operator):
         options={'HIDDEN'},
     )
     replace_storage_confirmed: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    replacement_summary: StringProperty(default='', options={'HIDDEN', 'SKIP_SAVE'})
     native_conflict_summary: StringProperty(
         default="",
         options={'HIDDEN'},
@@ -195,6 +197,8 @@ class IZOM_PROPUI_FREE_OT_generate_ui(Operator):
             return {'CANCELLED'}
 
         if bool(getattr(params, 'izom_propui_free_replace_storage_on_generate', False)):
+            self.replacement_summary = _izom_propui_free_storage_replacement_summary(
+                params, izom_propui_free_runtime_entries(params))
             self.replace_storage_confirmed = True
             self.popup_kind = 'REPLACE_STORAGE'
             return context.window_manager.invoke_props_dialog(self, width=520)
@@ -226,7 +230,8 @@ class IZOM_PROPUI_FREE_OT_generate_ui(Operator):
         kind = str(getattr(self, 'popup_kind', 'NONE') or 'NONE').strip().upper() or 'NONE'
         if kind == 'REPLACE_STORAGE':
             layout.label(text='Replace all custom properties on Property Storage?', icon='ERROR')
-            layout.label(text='Unrelated custom properties will also be removed.')
+            if self.replacement_summary:
+                layout.label(text=self.replacement_summary)
             layout.label(text='Generate will then rebuild the managed properties and panel.')
             return
         if kind == 'EMPTY_LAYOUT':

@@ -220,6 +220,26 @@ def _izom_propui_free_owner_custom_prop_ids(owner):
         return set()
 
 
+def _izom_propui_free_storage_replacement_summary(params, entries):
+    # Resolve aliases to the same owner. Count only keys the reset would delete
+    # without recreating them on this particular target.
+    path = _izom_propui_free_default_owner_path(params)
+    owners = {}
+    owner = _izom_propui_free_resolve_owner_path_cached(path, owners)
+    if owner is None:
+        return ''
+    unrelated = _izom_propui_free_owner_custom_prop_ids(owner)
+    for entry in entries:
+        if (_izom_propui_free_syncable_prop_type(entry.get('prop_type'))
+                and _izom_propui_free_resolve_entry_owner(params, entry, owners) == owner):
+            unrelated.discard(str(entry.get('prop_id', '') or '').strip())
+    if not unrelated:
+        return ''
+    count = len(unrelated)
+    noun = 'property' if count == 1 else 'properties'
+    return f"Remove {count} unrelated custom {noun} from {path}?"
+
+
 def _izom_propui_free_managed_prop_ids_by_owner_path(params, entries):
     result = {}
     for entry in entries or []:

@@ -171,6 +171,8 @@ IZOM_PROPUI_FREE_OTHER_LABEL_RULE_KIND_ITEMS = [
 
 IZOM_PROPUI_FREE_INTERNAL_PROP_IDS = {
     '_RNA_UI',
+    '_izom_propui_value_presets',
+    '_izom_propui_rigify_value_presets',
 }
 
 IZOM_PROPUI_FREE_ENTRY_TREE_MAX_DEPTH = 12

@@ -111,14 +111,11 @@ class IZOM_PROPUI_FREE_UL_value_labels(UIList):
 
         def _build_flags():
             if not filter_text:
-                return tuple([bitflag] * len(items))
-            return tuple(
-                bitflag if filter_text in haystack else 0
-                for haystack in cache['haystacks']
-            )
+                return [bitflag] * len(items)
+            return [bitflag if filter_text in haystack else 0 for haystack in cache['haystacks']]
 
         flags = _izom_propui_free_cached_lookup(_IZOM_PROPUI_FREE_VALUE_LABEL_FILTER_CACHE, cache_key, _build_flags)
-        return list(flags), list(range(len(items)))
+        return flags, []
 
     def draw_item(self, context, layout, _data, item, _icon, active_data, active_propname, _index=0, _flt_flag=0):
         owner = active_data

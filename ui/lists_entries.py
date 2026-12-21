@@ -83,7 +83,9 @@ class IZOM_PROPUI_FREE_UL_entries(UIList):
             if depth > 0:
                 _izom_propui_free_draw_tree_indent(name_cell, depth)
             toggle_cell = _izom_propui_free_tree_arrow_slot(name_cell)
-            if bool(item_state.get('has_children', False)) and entry_uid:
+            if self.filter_name.strip() and item_state.get('has_children'):
+                toggle_cell.label(text='', icon='DOT')
+            elif bool(item_state.get('has_children', False)) and entry_uid:
                 toggle_cell.emboss = 'NONE_OR_STATUS'
                 toggle = toggle_cell.operator(
                     "wm.izom_propui_free_toggle_active_entry_collapse",
@@ -132,13 +134,21 @@ class IZOM_PROPUI_FREE_UL_entries(UIList):
             visible_uid_set = cache.get('visible_uid_set', set())
             by_uid = cache.get('by_uid', {})
             bitflag = self.bitflag_filter_item
-            flags = []
-            for entry_uid in ordered_uids:
-                visible = str(entry_uid or '').strip() in visible_uid_set
-                if visible and filter_text:
-                    visible = filter_text in str(by_uid.get(entry_uid, {}).get('haystack', '') or '')
-                flags.append(bitflag if visible else 0)
-            return tuple(flags)
+            if not filter_text:
+                return [bitflag if uid in visible_uid_set else 0 for uid in ordered_uids]
+            # Search may reveal collapsed ancestors. Never change the saved collapse
+            # state or include an explicitly hidden branch.
+            searchable = cache['searchable_uids']
+            matches = set()
+            for uid in ordered_uids:
+                if uid not in searchable or filter_text not in by_uid[uid]['haystack']:
+                    continue
+                while uid and uid in searchable and uid not in matches:
+                    matches.add(uid)
+                    if not cache['show_tree_hints']:
+                        break
+                    uid = by_uid[uid]['parent_uid']
+            return [bitflag if uid in matches else 0 for uid in ordered_uids]
 
         flags = _izom_propui_free_cached_lookup(_IZOM_PROPUI_FREE_ENTRY_LIST_FILTER_CACHE, cache_key, _build_flags)
-        return list(flags), list(range(len(ordered_uids)))
+        return flags, []

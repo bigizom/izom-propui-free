@@ -97,7 +97,13 @@ def _izom_propui_free_layout_row_by_index(params, row_index):
         target_index = max(1, int(row_index or 1))
     except (TypeError, ValueError):
         target_index = 1
-    for item in getattr(params, 'izom_propui_free_layout_rows', None) or []:
+    rows = getattr(params, 'izom_propui_free_layout_rows', None) or []
+    # Most layouts are dense and sorted. Keep the sparse/legacy fallback.
+    if target_index <= len(rows):
+        candidate = rows[target_index - 1]
+        if getattr(candidate, 'row_index', None) == target_index:
+            return candidate
+    for item in rows:
         try:
             item_row_index = max(1, int(getattr(item, 'row_index', 1) or 1))
         except (TypeError, ValueError):

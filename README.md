@@ -2,13 +2,13 @@
 
 Build native Blender control panels without writing their layout by hand. Add controls, arrange them into rows and generate a panel in the 3D Viewport sidebar.
 
-**Version 1.2.0 · Blender 5.0 or newer · GPL-3.0-or-later**
+**Version 1.2.1 · Blender 5.0 or newer · GPL-3.0-or-later**
 
 [**Download Free**](https://github.com/bigizom/izom-propui-free/releases/latest) · [PropUI website](https://propui.bigizom.com/)
 
 ## Make your first panel
 
-1. Download **izom_propui_free-1.2.0.zip** from Releases. Use this installation ZIP rather than GitHub's source-code archive.
+1. Download **izom_propui_free-1.2.1.zip** from Releases. Use this installation ZIP rather than GitHub's source-code archive.
 2. Install the ZIP through Blender's extension/add-on installer and enable **izom PropUI Free**.
 3. Open the 3D Viewport sidebar with **N**, then choose **PropUI Free**.
 4. Choose an existing Object under **Property Storage**.
@@ -37,6 +37,8 @@ Arrays support up to **32 components**. Choose a whole native widget where the s
 ## Arrange your panel
 
 **Entry List** holds the controls and their settings. **Generated Layout** decides which controls appear and where they appear. Removing an item from Generated Layout keeps its entry in Entry List.
+
+Open **Entry Tools** in the Entry List header for more actions. Searching shows matches inside collapsed branches along with their parents. Clear the search to return to your previous view. Hidden branches stay hidden.
 
 Add, duplicate, remove and reorder entries with the list controls. Combine up to **three controls in a row**, adjust row height from **1 to 2**, or enable a fixed left indent. Safe Import helps bring entries into Generated Layout without unnecessarily disturbing existing rows.
 

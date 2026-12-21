@@ -255,6 +255,7 @@ def _izom_propui_free_entry_uses_display_features(entry):
         return True
     return (
         bool(getattr(entry, 'alert_style', False))
+        or bool(getattr(entry, 'wrap_label', False))
         or bool(getattr(entry, 'slider', False))
         or str(getattr(entry, 'value_label_layout', 'INLINE') or 'INLINE').strip().upper() != 'INLINE'
         or str(getattr(entry, 'multi_component_layout', 'INLINE') or 'INLINE').strip().upper() != 'INLINE'

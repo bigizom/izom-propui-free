@@ -24,6 +24,7 @@ from .generated_registry_common import (
 from .generated_registry_text import (
     _izom_propui_free_is_portable_generated_text,
     _izom_propui_free_mark_text_registry_key,
+    _izom_propui_free_registry_key_from_source,
 )
 from .generated_state import (
     _izom_propui_free_data_collection,
@@ -102,7 +103,13 @@ def _izom_propui_free_write_text_and_register(texts, text_name, source, registry
         izom_propui_free_invalidate_generated_lifecycle_status_cache()
     else:
         try:
-            source_matches = str(text.as_string() or '') == str(source or '')
+            previous = str(text.as_string() or '')
+            source_matches = previous == str(source or '')
+            if not source_matches:
+                existing_key = _izom_propui_free_registry_key_from_source(previous, source_name=text_name)
+                if existing_key and existing_key != registry_key and not _izom_propui_free_is_portable_registry_key(existing_key):
+                    izom_propui_free_log_warning(f"Another panel owns {text_name}. Choose a different script name.", category='Generated UI')
+                    return False
         except IZOM_PROPUI_FREE_RECOVERABLE_ERRORS as exc:
             izom_propui_free_log_warning(
                 f"Could not read generated UI Text datablock {text_name}",

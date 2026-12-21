@@ -89,7 +89,7 @@ def _izom_propui_free_entry_list_primary_text(
     )
 
 
-def izom_propui_free_draw_entry_list_header(layout, *, data=None, context=None, list_state=None):
+def izom_propui_free_draw_entry_list_header(layout, *, data=None, context=None, list_state=None, show_tools=False):
     layout.use_property_split = False
     layout.use_property_decorate = False
     row = layout.row(align=True)
@@ -104,7 +104,10 @@ def izom_propui_free_draw_entry_list_header(layout, *, data=None, context=None, 
         if list_state is not None
         else _izom_propui_free_entry_list_primary_column(data)
     )
-    name_cell.label(text="Property ID" if primary_column == 'PROP_ID' else "Name/Label/Text")
+    name_cell.label(text="Property ID" if primary_column == 'PROP_ID' else "Name / Label")
+    if show_tools:
+        row.separator()
+        row.menu("IZOM_PROPUI_FREE_MT_entry_tools", text="Entry Tools")
 
 
 def _izom_propui_free_entry_lookup_from_state(data, state_bundle):
@@ -205,6 +208,7 @@ def _izom_propui_free_entry_list_state(
             editor_label = str(getattr(entry, 'editor_label', '') or '').strip()
             item_state = {
                 'haystack': "\n".join((editor_label, display_name, label, prop_id, prop_type, prop_type_label)).casefold(),
+                'parent_uid': str(getattr(entry, 'parent_uid', '') or '').strip(),
                 'depth': 0,
                 'has_children': False,
                 'collapsed': False,
@@ -264,6 +268,7 @@ def _izom_propui_free_entry_list_state(
             'ordered_uids': ordered_uids,
             'by_uid': by_uid,
             'visible_uid_set': visible_uid_set,
+            'searchable_uids': entry_draw_state.get('visible_hierarchy_uid_set', visible_uid_set),
             'visible_count': visible_count,
             'max_visible_name_units': max_visible_name_units,
             'max_visible_prop_id_units': max_visible_prop_id_units,

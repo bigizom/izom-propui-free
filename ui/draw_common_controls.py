@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 
-
 def draw_izom_propui_free_icon_picker(layout, owner, prop_name, *, label, target_scope, entry_uid='', value_label_uid='', target_mode='SELF'):
     row = layout.row(align=True)
     current_icon = izom_propui_free_display_icon(getattr(owner, prop_name, 'NONE'), 'NONE')
@@ -44,6 +43,7 @@ def _izom_propui_free_draw_text_block_controls(
 
     style_box = layout.box().column(align=True)
     style_box.label(text="Display Style")
+    formatted = getattr(item, 'text_format', 'PLAIN') == 'WRAPPED' and callable(getattr(style_box, 'label_multiline', None))
     style_box.prop(item, "text_alignment", text="Alignment")
     style_box.prop(item, "text_alert", text="Alert Style")
     icon_hug_enabled = str(getattr(item, 'text_alignment', 'LEFT') or 'LEFT').strip().upper() == 'CENTER'
@@ -57,9 +57,10 @@ def _izom_propui_free_draw_text_block_controls(
         value_label_uid=value_label_uid,
         target_mode=target_mode,
     )
-    before_hug_row = before_icon_row.row(align=True)
-    before_hug_row.enabled = icon_hug_enabled
-    before_hug_row.prop(item, "text_icon_hug_text", text="Hug Text")
+    if not formatted:
+        before_hug_row = before_icon_row.row(align=True)
+        before_hug_row.enabled = icon_hug_enabled
+        before_hug_row.prop(item, "text_icon_hug_text", text="Hug Text")
     after_icon_row = draw_izom_propui_free_icon_picker(
         style_box,
         item,
@@ -70,9 +71,10 @@ def _izom_propui_free_draw_text_block_controls(
         value_label_uid=value_label_uid,
         target_mode=target_mode,
     )
-    after_hug_row = after_icon_row.row(align=True)
-    after_hug_row.enabled = icon_hug_enabled
-    after_hug_row.prop(item, "text_icon_after_hug_text", text="Hug Text")
+    if not formatted:
+        after_hug_row = after_icon_row.row(align=True)
+        after_hug_row.enabled = icon_hug_enabled
+        after_hug_row.prop(item, "text_icon_after_hug_text", text="Hug Text")
     return style_box
 
 
@@ -85,18 +87,7 @@ def _izom_propui_free_resolved_parent_entry(params, entry):
     return resolved_parent, parent_uid
 
 
-def _izom_propui_free_draw_compact_footer_text(layout, footer_text):
-    text = str(footer_text or '').strip()
-    if not text:
-        return
-    footer_col = layout.column(align=True)
-    footer_col.separator()
-    lines = textwrap.wrap(text, width=96) or [text]
-    for index, line in enumerate(lines):
-        footer_col.label(text=line, icon='INFO' if index == 0 else 'BLANK1')
-
 from ..core.exports import izom_propui_free_public_names  # noqa: E402,F401
-import textwrap
 from ..core.constants_serialized import IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT
 from ..core.text import izom_propui_free_display_icon
 from .draw_common_base import _izom_propui_free_draw_limit_notice_for_prop

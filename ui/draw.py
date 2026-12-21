@@ -51,7 +51,7 @@ def draw_izom_propui_free_hierarchy_editor(layout, params, *, show_header=True):
     list_row.use_property_decorate = False
     list_col.use_property_split = False
     list_col.use_property_decorate = False
-    izom_propui_free_draw_entry_list_header(list_col, data=params, context=bpy.context)
+    izom_propui_free_draw_entry_list_header(list_col, data=params, context=bpy.context, show_tools=True)
     list_col.template_list(
         "IZOM_PROPUI_FREE_UL_entries",
         "izom_propui_free_entries_tree",
@@ -77,13 +77,12 @@ def draw_izom_propui_free_hierarchy_editor(layout, params, *, show_header=True):
     op = controls.operator("wm.izom_propui_free_move_entry", icon='TRIA_DOWN', text="")
     op.direction = 'DOWN'
     op.editor_context = 'HIERARCHY'
-    controls.menu("IZOM_PROPUI_FREE_MT_entry_tools", icon='DOWNARROW_HLT', text="")
 
     structure = box.row(align=True)
     structure.enabled = active_entry is not None
     structure.menu("IZOM_PROPUI_FREE_MT_set_parent", text="Set Parent", icon='NODETREE')
-    structure.operator("wm.izom_propui_free_indent_entry", icon='TRIA_LEFT', text="")
-    structure.operator("wm.izom_propui_free_outdent_entry", icon='TRIA_RIGHT', text="")
+    structure.operator("wm.izom_propui_free_indent_entry", icon='TRIA_RIGHT', text="")
+    structure.operator("wm.izom_propui_free_outdent_entry", icon='TRIA_LEFT', text="")
     structure.operator("wm.izom_propui_free_clear_parent", icon='UNLINKED', text="")
     return box
 

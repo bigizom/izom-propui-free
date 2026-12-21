@@ -94,9 +94,11 @@ def _izom_propui_free_registry_key_from_source(source, *, source_name=''):
 
 def _izom_propui_free_is_portable_generated_text(text):
     name = str(getattr(text, 'name', '') or '').strip()
-    if _izom_propui_free_is_managed_portable_text_name(name):
-        return True
-    return _izom_propui_free_is_portable_registry_key(_izom_propui_free_text_registry_key(text))
+    # A renamed Text can have another edition's filename. Its key takes precedence.
+    key = _izom_propui_free_text_registry_key(text)
+    if key:
+        return _izom_propui_free_is_portable_registry_key(key)
+    return _izom_propui_free_is_managed_portable_text_name(name)
 
 
 def _izom_propui_free_text_registry_key_map(texts=None, *, use_cached=False):

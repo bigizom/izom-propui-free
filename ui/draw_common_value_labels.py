@@ -2,7 +2,6 @@
 
 from .draw_common_controls import (
     IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT,
-    _izom_propui_free_draw_compact_footer_text,
     _izom_propui_free_draw_limit_notice_for_prop,
 )
 from ..core.value_access_common import (
@@ -25,11 +24,11 @@ from .helper_value_labels_source import (
 
 
 
-def _izom_propui_free_draw_value_label_box(parent_col, params, lookup, box_title, owner, collection_attr, source_type, *, target_mode='SELF', value_label_text='Label', footer_text='', bounds_entry=None):
-    _izom_propui_free_draw_value_label_box_inner(parent_col, params, lookup, box_title, owner, collection_attr, source_type, target_mode=target_mode, value_label_text=value_label_text, footer_text=footer_text, bounds_entry=bounds_entry)
+def _izom_propui_free_draw_value_label_box(parent_col, params, lookup, box_title, owner, collection_attr, source_type, *, target_mode='SELF', value_label_text='Label', bounds_entry=None):
+    _izom_propui_free_draw_value_label_box_inner(parent_col, params, lookup, box_title, owner, collection_attr, source_type, target_mode=target_mode, value_label_text=value_label_text, bounds_entry=bounds_entry)
 
 
-def _izom_propui_free_draw_value_label_box_inner(parent_col, params, lookup, box_title, owner, collection_attr, source_type, *, target_mode='SELF', value_label_text='Label', footer_text='', bounds_entry=None):
+def _izom_propui_free_draw_value_label_box_inner(parent_col, params, lookup, box_title, owner, collection_attr, source_type, *, target_mode='SELF', value_label_text='Label', bounds_entry=None):
     box = parent_col.box()
     if box_title:
         box.label(text=box_title)
@@ -146,7 +145,6 @@ def _izom_propui_free_draw_value_label_box_inner(parent_col, params, lookup, box
             detail.prop(current, "label", text=value_label_text)
             _izom_propui_free_draw_limit_notice_for_prop(detail, current, "label", IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT)
 
-    _izom_propui_free_draw_compact_footer_text(box, footer_text)
     return box
 
 from ..core.exports import izom_propui_free_public_names  # noqa: E402,F401

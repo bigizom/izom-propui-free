@@ -186,10 +186,6 @@ def _izom_propui_free_generated_layout_active_row_item(ctx):
 
 
 def _izom_propui_free_draw_generated_layout_selected_row_controls(ctx, active_row_layout_item):
-    active_row = _izom_propui_free_layout_row_by_index(
-        ctx.params,
-        getattr(active_row_layout_item, 'row_index', 1),
-    )
     row_settings = _izom_propui_free_draw_sub_section(
         ctx.box,
         ctx.params,
@@ -199,6 +195,10 @@ def _izom_propui_free_draw_generated_layout_selected_row_controls(ctx, active_ro
     )
     if row_settings is None:
         return
+    active_row = _izom_propui_free_layout_row_by_index(
+        ctx.params,
+        getattr(active_row_layout_item, 'row_index', 1),
+    )
     if active_row is not None:
         _izom_propui_free_draw_generated_layout_row_settings(ctx, row_settings, active_row)
     if ctx.active_view_kind == 'ENTRY_ITEM':

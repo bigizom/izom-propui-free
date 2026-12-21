@@ -45,7 +45,6 @@ from .draw_common_arrays import (  # noqa: F401
 )
 from .draw_common_controls import (  # noqa: F401
     IZOM_PROPUI_FREE_MAX_LABEL_INPUT_TEXT,
-    _izom_propui_free_draw_compact_footer_text,
     _izom_propui_free_draw_limit_notice_for_prop,
     _izom_propui_free_draw_text_block_controls,
     _izom_propui_free_entry_by_uid,
@@ -53,7 +52,6 @@ from .draw_common_controls import (  # noqa: F401
     draw_izom_propui_free_icon_picker,
     izom_propui_free_display_icon,
     izom_propui_free_public_names,
-    textwrap,
 )
 from ..core.value_access_common import (  # noqa: F401
     izom_propui_free_is_numeric_value_kind,

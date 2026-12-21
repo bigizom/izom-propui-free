@@ -69,18 +69,18 @@ class IZOM_PROPUI_FREE_UL_layout_entries(UIList):
 
         def _build_flags():
             if not filter_text:
-                return tuple([bitflag] * items_len)
+                return [bitflag] * items_len
             haystacks = list_state['filter_haystacks']
             haystacks_len = len(haystacks)
             flags = []
             for index in range(items_len):
                 haystack = haystacks[index] if index < haystacks_len else ''
                 flags.append(bitflag if filter_text in haystack else 0)
-            return tuple(flags)
+            return flags
 
         flags = _izom_propui_free_cached_lookup(_IZOM_PROPUI_FREE_LAYOUT_ENTRY_FILTER_CACHE, cache_key, _build_flags)
 
-        return list(flags), list_state['order']
+        return flags, list_state['order']
 
     def draw_item(self, context, layout, data, item, _icon, _active_data, _active_propname, _index=0, _flt_flag=0):
         list_state = getattr(self, '_draw_list_state', None)
